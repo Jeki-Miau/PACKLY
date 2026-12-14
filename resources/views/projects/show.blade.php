@@ -13,21 +13,29 @@
                 <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold uppercase">{{ str_replace('_', ' ', $project->status) }}</span>
             </div>
             <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">{{ $project->title }}</h1>
-            <p class="mt-1 text-xs text-slate-300">
+            <p class="mt-1 text-xs text-slate-300 break-words">
                 Murid: <strong class="text-white">{{ $project->user->name }}</strong> ({{ $project->user->nisn ?: 'NISN belum diisi' }}) ·
-                Pola Nama Baku: <code class="text-[#CCFF00]">{{ $project->rule->formatBaseFilename($project->user, $project) }}</code>
+                Pola Nama Baku: <code class="text-[#CCFF00] break-all">{{ $project->rule->formatBaseFilename($project->user, $project) }}</code>
             </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-            <div class="rounded-2xl bg-white/10 border border-white/15 px-5 py-3 text-center">
+            <div class="rounded-2xl bg-white/10 border border-white/15 px-5 py-3 text-center cursor-help"
+                 data-tip-title="Skor Kesiapan Sidang (0–100)"
+                 data-tip="Dihitung otomatis dari: Link Live OK (20), GitHub & README (25), File lolos Linter (40), Revisi beres + ZIP siap (15).">
                 <div class="text-3xl font-black text-[#CCFF00] tabular-nums">{{ $project->readiness_score }}<span class="text-sm text-white/70">/100</span></div>
                 <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Readiness Score</div>
             </div>
-            <a href="{{ route('revisions.index', $project) }}" class="px-4 py-2.5 rounded-full border border-white/30 text-xs font-bold hover:bg-white/10 transition">
+            <a href="{{ route('revisions.index', $project) }}"
+               data-tip-title="Halaman Revisi & Kode"
+               data-tip="Upload foto Before-After, tarik potongan kode dari GitHub, dan download laporan revisi PDF/Word."
+               class="px-4 py-2.5 rounded-full border border-white/30 text-xs font-bold hover:bg-white/10 transition">
                 Revisi &amp; Git Diff ({{ $project->revisionTickets->count() }})
             </a>
-            <a href="{{ route('projects.card', $project) }}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#CCFF00] text-[#09090B] text-xs font-extrabold hover:brightness-95 transition">
+            <a href="{{ route('projects.card', $project) }}"
+               data-tip-title="Kartu Kelayakan Sidang"
+               data-tip="Lihat kartu digital dengan QR Code untuk bukti ke penguji saat sidang."
+               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#CCFF00] text-[#09090B] text-xs font-extrabold hover:brightness-95 transition">
                 <span>Kartu Sidang QR</span>
                 <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
             </a>
@@ -47,7 +55,10 @@
                 </div>
                 <form method="POST" action="{{ route('projects.health-check', $project) }}">
                     @csrf
-                    <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#09090B] text-[#CCFF00] text-xs font-extrabold hover:opacity-90 cursor-pointer">
+                    <button type="submit"
+                            data-tip-title="Tes Link Web & GitHub"
+                            data-tip="Klik untuk mengecek otomatis apakah web demo kamu bisa dibuka (HTTP 200) dan repo GitHub punya README.md."
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#09090B] text-[#CCFF00] text-xs font-extrabold hover:opacity-90 cursor-pointer">
                         <span>Jalankan Health Check</span>
                         <x-icon name="refresh" class="w-3.5 h-3.5" />
                     </button>
@@ -134,6 +145,8 @@
 
             <div class="flex flex-wrap items-center gap-3">
                 <button id="chunk-start-btn" type="button"
+                        data-tip-title="Upload Potongan per 2 MB"
+                        data-tip="File akan dipecah kecil-kecil agar upload aman di internet lambat, lalu langsung diganti namanya dan dicek otomatis."
                         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09090B] text-[#CCFF00] text-xs font-extrabold hover:opacity-90 cursor-pointer">
                     <span>Mulai Chunked Upload &amp; Linting</span>
                     <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
@@ -150,8 +163,8 @@
             <div class="space-y-3">
                 @forelse($project->artifacts as $artifact)
                     <div class="rounded-2xl border border-slate-200 p-4">
-                        <div class="flex flex-wrap items-start justify-between gap-3">
-                            <div>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div class="min-w-0">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase
                                         {{ $artifact->linter_status === 'passed' ? 'bg-[#CCFF00] text-[#09090B]' : ($artifact->linter_status === 'failed' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700') }}">
@@ -166,10 +179,13 @@
                                 <div class="text-[11px] text-slate-400">Asli: {{ $artifact->original_filename }}</div>
                             </div>
 
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 <form method="POST" action="{{ route('projects.artifacts.recheck', [$project, $artifact]) }}">
                                     @csrf
-                                    <button type="submit" class="px-3 py-1 rounded-full border border-slate-300 text-[11px] font-bold hover:bg-slate-50 cursor-pointer">
+                                    <button type="submit"
+                                            data-tip-title="Periksa Ulang File Ini"
+                                            data-tip="Jalankan pemeriksaan ukuran, durasi, dan suara video sekali lagi (berguna jika aturan Kaprog baru diubah)."
+                                            class="px-3 py-1 rounded-full border border-slate-300 text-[11px] font-bold hover:bg-slate-50 cursor-pointer">
                                         Re-Lint
                                     </button>
                                 </form>
@@ -262,7 +278,10 @@
 
             <form method="POST" action="{{ route('projects.bundle', $project) }}" class="mt-4">
                 @csrf
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#09090B] text-[#CCFF00] py-3 text-xs font-extrabold hover:opacity-90 cursor-pointer">
+                <button type="submit"
+                        data-tip-title="Bungkus Semua File Jadi 1 ZIP"
+                        data-tip="Menggabungkan seluruh file yang sudah rapi namanya + laporan revisi PDF + manifest SHA-256 ke 1 file ZIP siap kumpul."
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#09090B] text-[#CCFF00] py-3 text-xs font-extrabold hover:opacity-90 cursor-pointer">
                     <span>Generate ZIP Bundle + Manifest</span>
                     <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
                 </button>

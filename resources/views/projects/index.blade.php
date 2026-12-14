@@ -49,7 +49,10 @@
                 <textarea name="description" rows="2" placeholder="Ringkasan fitur utama aplikasi..."
                           class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none"></textarea>
             </div>
-            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#CCFF00] text-[#09090B] py-2.5 text-xs font-extrabold hover:brightness-95 transition cursor-pointer">
+            <button type="submit"
+                    data-tip-title="Buat Proyek Baru"
+                    data-tip="Simpan data proyekmu dulu, setelah itu kamu bisa upload video/PDF dan cek link demo secara otomatis."
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#CCFF00] text-[#09090B] py-2.5 text-xs font-extrabold hover:brightness-95 transition cursor-pointer">
                 <span>Buat &amp; Buka Validator</span>
                 <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
             </button>
@@ -99,13 +102,22 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('revisions.index', $project) }}" class="px-3.5 py-1.5 rounded-full border border-slate-300 font-semibold hover:bg-slate-50">
+                        <a href="{{ route('revisions.index', $project) }}"
+                           data-tip-title="Catatan Revisi & GitHub"
+                           data-tip="Lihat catatan perbaikan dari penguji, upload foto before-after, dan download laporan PDF/Word."
+                           class="px-3.5 py-1.5 rounded-full border border-slate-300 font-semibold hover:bg-slate-50">
                             Revisi &amp; Diff
                         </a>
-                        <a href="{{ route('projects.card', $project) }}" class="px-3.5 py-1.5 rounded-full border border-slate-300 font-semibold hover:bg-slate-50">
+                        <a href="{{ route('projects.card', $project) }}"
+                           data-tip-title="Kartu Sidang Digital"
+                           data-tip="Cetak atau tampilkan kartu kelulusan validasi yang dilengkapi QR Code resmi."
+                           class="px-3.5 py-1.5 rounded-full border border-slate-300 font-semibold hover:bg-slate-50">
                             Kartu QR
                         </a>
-                        <a href="{{ route('projects.show', $project) }}" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#09090B] text-[#CCFF00] font-bold hover:opacity-90">
+                        <a href="{{ route('projects.show', $project) }}"
+                           data-tip-title="Buka Ruang Validasi"
+                           data-tip="Masuk ke halaman pengecekan link, upload file per 2 MB, dan pembuatan arsip ZIP."
+                           class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#09090B] text-[#CCFF00] font-bold hover:opacity-90">
                             <span>Buka Validator</span>
                             <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
                         </a>

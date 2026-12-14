@@ -65,7 +65,10 @@
                     @if($project->status !== 'passed')
                         <form method="POST" action="{{ route('examiner.approve', $project) }}">
                             @csrf
-                            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#CCFF00] text-[#09090B] font-extrabold hover:brightness-95 cursor-pointer">
+                            <button type="submit"
+                                    data-tip-title="Setujui Proyek Layak Sidang"
+                                    data-tip="Klik jika seluruh syarat & revisi murid sudah beres. Status proyek akan berubah menjadi PASSED & Kartu QR terbit."
+                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#CCFF00] text-[#09090B] font-extrabold hover:brightness-95 cursor-pointer">
                                 <span>ACC Layak Sidang</span>
                                 <x-icon name="check" class="w-3.5 h-3.5" />
                             </button>

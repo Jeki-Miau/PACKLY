@@ -4,46 +4,62 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>packly. — SKL-Validator Automated Multi-Artifact Linter & Submission Hub</title>
+    <title>Packly — Asisten Otomatis Cek &amp; Kumpul Proyek SKL Jurusan IT</title>
     <link rel="icon" type="image/png" href="{{ asset('images/packly-favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white text-[#09090B] antialiased">
+<body class="bg-white text-[#09090B] antialiased overflow-x-clip">
 
     {{-- FIXED GLASSY TOP NAVBAR --}}
     <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
-        <nav class="pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#040B24]/70 backdrop-blur-xl border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_12px_36px_rgba(4,11,36,0.32)] px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <nav class="pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#040B24]/75 backdrop-blur-xl border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_12px_36px_rgba(4,11,36,0.32)] px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
             <a href="{{ route('landing') }}" class="inline-flex items-center shrink-0">
-                <img src="{{ asset('images/packly-logo-dark.png') }}" alt="Packly" class="h-7 w-auto">
+                <img src="{{ asset('images/packly-logo-dark.png') }}" alt="Packly" class="h-6 sm:h-7 w-auto">
             </a>
 
             <div class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-200">
-                <a href="#simulator" class="hover:text-[#CCFF00] transition">Linter</a>
-                <a href="#features" class="hover:text-[#CCFF00] transition">Pipeline</a>
-                <a href="#roles" class="hover:text-[#CCFF00] transition">Kolaborasi</a>
-                <a href="#revisions" class="hover:text-[#CCFF00] transition">Revisi</a>
+                <a href="#simulator" class="hover:text-[#CCFF00] transition" data-tip-title="Simulasi Pemeriksa" data-tip="Coba tes kelayakan link demo & video kamu sebelum benar-benar upload.">Coba Simulasi</a>
+                <a href="#features" class="hover:text-[#CCFF00] transition" data-tip-title="Kenapa Harus Packly?" data-tip="Pelajari alasan kenapa Packly dibuat dan masalah apa saja yang diselesaikan.">Kenapa Packly</a>
+                <a href="#roles" class="hover:text-[#CCFF00] transition" data-tip-title="Siapa Saja yang Pakai?" data-tip="Lihat bagaimana murid, guru penguji, dan Kaprog terhubung di satu sistem.">Cara Kerja</a>
+                <a href="#revisions" class="hover:text-[#CCFF00] transition" data-tip-title="Laporan Revisi Otomatis" data-tip="Fitur catatan revisi sidang yang langsung berubah jadi dokumen PDF & Word.">Revisi</a>
             </div>
 
             <div class="flex items-center gap-2">
                 @auth
-                    <a href="{{ route('projects.index') }}" class="px-4 py-1.5 rounded-full bg-[#CCFF00] text-[#09090B] text-xs font-bold hover:brightness-95 transition">
+                    <a href="{{ route('projects.index') }}" class="px-3.5 sm:px-4 py-1.5 rounded-full bg-[#CCFF00] text-[#09090B] text-xs font-bold hover:brightness-95 transition"
+                       data-tip-title="Ruang Kerja Proyek" data-tip="Masuk ke halaman utama tempat kamu upload file, cek link, dan download ZIP.">
                         Workspace
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="px-4 py-1.5 rounded-full bg-white/10 border border-white/25 text-white hover:bg-[#CCFF00] hover:text-[#09090B] hover:border-[#CCFF00] transition text-xs font-semibold">
+                    <a href="{{ route('login') }}" class="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 border border-white/25 text-white hover:bg-[#CCFF00] hover:text-[#09090B] hover:border-[#CCFF00] transition text-xs font-semibold"
+                       data-tip-title="Masuk Akun / Demo" data-tip="Klik untuk login atau langsung coba 1-klik akun demo Murid, Penguji, & Kaprog.">
                         Masuk
                     </a>
                 @endauth
+
+                <button id="landing-menu-btn" type="button" aria-label="Buka menu navigasi"
+                        class="md:hidden h-9 w-9 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+                    </svg>
+                </button>
             </div>
         </nav>
+
+        {{-- Mobile / Tablet Glassy Dropdown Menu --}}
+        <div id="landing-mobile-menu" class="hidden md:hidden pointer-events-auto max-w-6xl mx-auto mt-2 rounded-2xl bg-[#040B24]/90 backdrop-blur-xl border border-white/15 shadow-2xl p-3 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-200">
+            <a href="#simulator" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-[#CCFF00] hover:text-[#09090B] transition">Coba Simulasi</a>
+            <a href="#features" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-[#CCFF00] hover:text-[#09090B] transition">Kenapa Packly</a>
+            <a href="#roles" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-[#CCFF00] hover:text-[#09090B] transition">Cara Kerja</a>
+            <a href="#revisions" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-[#CCFF00] hover:text-[#09090B] transition">Revisi</a>
+        </div>
     </header>
 
-    {{-- TOP NAVY HERO + LIME SIMULATOR SECTION (Matching Reference Design) --}}
+    {{-- TOP NAVY HERO + LIME SIMULATOR SECTION --}}
     <section class="relative overflow-hidden bg-gradient-to-b from-[#04081A] via-[#071546] to-[#0E2EA8] text-white pb-16">
-        {{-- Subtle ambient glow --}}
         <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[#1944D8]/25 blur-3xl"></div>
 
         <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-32">
@@ -51,57 +67,70 @@
             {{-- Hero Split Header --}}
             <div class="grid lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-8">
-                    <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] leading-[1.06] text-white">
-                        Validate Your SKL<br>Artifacts Real.
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#CCFF00] mb-4">
+                        Apa itu Packly? Asisten Kesiapan Sidang SKL
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.03em] leading-[1.08] text-white">
+                        Bereskan Berkas SKL<br>Tanpa Drama Teknis.
                     </h1>
 
-                    <div class="mt-8 flex flex-wrap items-center gap-5">
+                    <div class="mt-7 flex flex-wrap items-center gap-5">
                         <a href="{{ auth()->check() ? route('projects.index') : route('login') }}"
+                           data-tip-title="Mulai Sekarang"
+                           data-tip="Buka ruang pengumpulan proyek SKL untuk cek link, upload video, dan bungkus ZIP otomatis."
                            class="inline-flex items-center gap-4 pl-5 pr-2 py-2 rounded-full border border-white/35 bg-white/5 hover:bg-[#CCFF00] hover:text-[#09090B] hover:border-[#CCFF00] transition text-sm font-semibold group">
-                            <span>Get Started</span>
+                            <span>Coba Sekarang</span>
                             <span class="h-7 w-7 rounded-full border border-white/35 group-hover:border-[#09090B]/30 flex items-center justify-center">
                                 <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
                             </span>
                         </a>
-                        <p class="text-xs text-slate-300 max-w-[230px] leading-relaxed">
-                            Automated CI/CD pipeline untuk validasi video demo, GitHub README, dan arsip ZIP SHA-256 murid IT.
+                        <p class="text-xs text-slate-300 max-w-[300px] leading-relaxed">
+                            Packly memeriksa link demo, suara &amp; durasi video, hingga merapikan nama file murid IT (RPL, TKJ, DKV) sebelum maju sidang.
                         </p>
                     </div>
 
                     {{-- 3-Column Metrics Strip --}}
-                    <div class="mt-12 grid grid-cols-3 gap-6 max-w-xl">
+                    <div class="mt-10 sm:mt-12 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl">
                         <div>
-                            <div class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">{{ max(120, $stats['projects_count'] * 60) }}+</div>
-                            <div class="mt-1 text-[11px] text-slate-300">Proyek SKL Tervalidasi</div>
+                            <div class="text-xl sm:text-3xl font-bold tracking-tight tabular-nums">{{ max(120, $stats['projects_count'] * 60) }}+</div>
+                            <div class="mt-1 text-[10px] sm:text-[11px] text-slate-300">Proyek SKL Tervalidasi</div>
                         </div>
                         <div>
-                            <div class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">{{ max(720, $stats['artifacts_count'] * 180) }}p+</div>
-                            <div class="mt-1 text-[11px] text-slate-300">Video & Audio Probed</div>
+                            <div class="text-xl sm:text-3xl font-bold tracking-tight tabular-nums">{{ max(720, $stats['artifacts_count'] * 180) }}p+</div>
+                            <div class="mt-1 text-[10px] sm:text-[11px] text-slate-300">Video &amp; Suara Tercek</div>
                         </div>
                         <div>
-                            <div class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">SHA-256</div>
-                            <div class="mt-1 text-[11px] text-slate-300">Integritas Arsip Akreditasi</div>
+                            <div class="text-xl sm:text-3xl font-bold tracking-tight tabular-nums">SHA-256</div>
+                            <div class="mt-1 text-[10px] sm:text-[11px] text-slate-300">Segel Keaslian Arsip</div>
                         </div>
                     </div>
                 </div>
 
-                {{-- Hero Right Vertical Checklist (with Electric Lime Active Bar) --}}
+                {{-- Hero Right Vertical Checklist --}}
                 <div class="lg:col-span-4 space-y-2.5 pt-2">
-                    <div class="flex items-center gap-3 px-3 py-1.5 text-xs text-slate-300">
-                        <span class="h-4 w-4 rounded-full border border-white/30 flex items-center justify-center"><x-icon name="check" class="w-2.5 h-2.5" /></span>
-                        <span>Automated Live-URL Check</span>
+                    <div class="flex items-center gap-3 px-3 py-1.5 text-xs text-slate-300 cursor-help"
+                         data-tip-title="Cek Link Web & GitHub"
+                         data-tip="Sistem mengecek langsung apakah web demo kamu aktif (HTTP 200 OK) dan tidak error saat dibuka penguji.">
+                        <span class="h-4 w-4 rounded-full border border-white/30 flex items-center justify-center shrink-0"><x-icon name="check" class="w-2.5 h-2.5" /></span>
+                        <span>Cek Link Web &amp; GitHub Otomatis</span>
                     </div>
-                    <div class="flex items-center gap-3 px-3.5 py-2 rounded-full bg-[#CCFF00] text-[#09090B] text-xs font-bold shadow-lg shadow-[#CCFF00]/20">
-                        <span class="h-4 w-4 rounded-full bg-[#09090B] text-[#CCFF00] flex items-center justify-center"><x-icon name="check" class="w-2.5 h-2.5" /></span>
-                        <span>Chunked Upload 2–5 MB</span>
+                    <div class="flex items-center gap-3 px-3.5 py-2 rounded-full bg-[#CCFF00] text-[#09090B] text-xs font-bold shadow-lg shadow-[#CCFF00]/20 cursor-help"
+                         data-tip-title="Upload Potongan per 2 MB"
+                         data-tip="File besar dipecah per 2 MB supaya laptop spek rendah nggak nge-hang dan upload bisa dilanjutkan jika internet putus.">
+                        <span class="h-4 w-4 rounded-full bg-[#09090B] text-[#CCFF00] flex items-center justify-center shrink-0"><x-icon name="check" class="w-2.5 h-2.5" /></span>
+                        <span>Upload Potongan 2 MB (Anti-Putus)</span>
                     </div>
-                    <div class="flex items-center gap-3 px-3 py-1.5 text-xs text-slate-300">
-                        <span class="h-4 w-4 rounded-full border border-white/30 flex items-center justify-center"><x-icon name="check" class="w-2.5 h-2.5" /></span>
-                        <span>FFprobe Audio Stream Linter</span>
+                    <div class="flex items-center gap-3 px-3 py-1.5 text-xs text-slate-300 cursor-help"
+                         data-tip-title="Deteksi Video Bisu & Durasi"
+                         data-tip="Mendeteksi apakah video demo punya suara (tidak bisu), resolusi minimal 720p, dan durasi sesuai aturan.">
+                        <span class="h-4 w-4 rounded-full border border-white/30 flex items-center justify-center shrink-0"><x-icon name="check" class="w-2.5 h-2.5" /></span>
+                        <span>Deteksi Video Bisu &amp; Durasi</span>
                     </div>
-                    <div class="flex items-center gap-3 px-3 py-1.5 text-xs text-slate-300">
-                        <span class="h-4 w-4 rounded-full border border-white/30 flex items-center justify-center"><x-icon name="check" class="w-2.5 h-2.5" /></span>
-                        <span>Git Commit Diff &amp; DOCX/PDF</span>
+                    <div class="flex items-center gap-3 px-3 py-1.5 text-xs text-slate-300 cursor-help"
+                         data-tip-title="Laporan Revisi Otomatis"
+                         data-tip="Tarik catatan perubahan kode langsung dari GitHub lalu ekspor jadi dokumen PDF & Word siap cetak.">
+                        <span class="h-4 w-4 rounded-full border border-white/30 flex items-center justify-center shrink-0"><x-icon name="check" class="w-2.5 h-2.5" /></span>
+                        <span>Laporan Revisi Jadi PDF &amp; Word</span>
                     </div>
                 </div>
             </div>
@@ -109,10 +138,13 @@
             {{-- ELECTRIC ACID-LIME WORKBENCH HEADER CARD --}}
             <div id="simulator" class="scroll-mt-24 mt-12 rounded-[28px] bg-[#CCFF00] text-[#09090B] px-6 sm:px-10 py-8 sm:py-10 shadow-2xl">
                 <h2 class="text-center text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug max-w-xl mx-auto">
-                    Simulate &amp; Validate The SKL<br>Artifacts We Can Check.
+                    Coba Cek Kesiapan Proyekmu<br>Sebelum Dikumpulkan.
                 </h2>
+                <p class="mt-2 text-center text-xs text-[#09090B]/75 max-w-lg mx-auto">
+                    Pilih jurusanmu, masukkan perkiraan ukuran &amp; durasi video, lalu lihat apakah berkasmu sudah memenuhi syarat sidang.
+                </p>
 
-                {{-- 4 Pill Department Tabs --}}
+                {{-- Pill Department Tabs --}}
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5" id="dept-tabs">
                     @foreach($rules as $idx => $rule)
                         <button type="button"
@@ -120,7 +152,9 @@
                                 data-min-sec="{{ $rule->min_video_sec }}"
                                 data-max-sec="{{ $rule->max_video_sec }}"
                                 data-max-mb="{{ $rule->max_video_mb }}"
-                                class="dept-tab px-5 py-2 rounded-full text-xs font-bold transition cursor-pointer {{ $idx === 0 ? 'bg-[#09090B] text-white' : 'bg-white text-[#09090B] hover:bg-white/80' }}">
+                                data-tip-title="Aturan Jurusan {{ $rule->department_code }}"
+                                data-tip="Klik untuk simulasi aturan {{ $rule->department_name }} (Video {{ $rule->min_video_sec }}–{{ $rule->max_video_sec }} detik, maks {{ $rule->max_video_mb }} MB)."
+                                class="dept-tab px-3.5 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-bold transition cursor-pointer {{ $idx === 0 ? 'bg-[#09090B] text-white' : 'bg-white text-[#09090B] hover:bg-white/80' }}">
                             {{ $rule->department_code }} · {{ \Illuminate\Support\Str::words($rule->department_name, 2, '') }}
                         </button>
                     @endforeach
@@ -131,12 +165,12 @@
             <div class="mt-4 grid lg:grid-cols-12 gap-4">
                 {{-- Left Card: Interactive Linter Pre-Check Form --}}
                 <div class="lg:col-span-8 rounded-[26px] bg-white text-[#09090B] p-6 sm:p-7 shadow-xl">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                         <div>
-                            <h3 class="text-base font-bold">Linter Simulation</h3>
-                            <p class="text-[11px] text-slate-500">Uji kelayakan URL Live Demo, GitHub README, &amp; metadata video sebelum upload.</p>
+                            <h3 class="text-base font-bold">Simulasi Pemeriksa Otomatis</h3>
+                            <p class="text-[11px] text-slate-500">Uji kelayakan link aplikasi, GitHub README, &amp; video kamu sebelum upload beneran.</p>
                         </div>
-                        <select id="sim-dept" class="text-xs font-semibold border border-slate-300 rounded-full px-3.5 py-1.5 bg-white focus:outline-none focus:border-[#09090B]">
+                        <select id="sim-dept" class="w-full sm:w-auto max-w-full text-xs font-semibold border border-slate-300 rounded-full px-3.5 py-2 sm:py-1.5 bg-white focus:outline-none focus:border-[#09090B]">
                             @foreach($rules as $rule)
                                 <option value="{{ $rule->department_code }}">{{ $rule->department_code }} — {{ $rule->department_name }}</option>
                             @endforeach
@@ -144,32 +178,40 @@
                     </div>
 
                     <div class="grid sm:grid-cols-2 gap-3.5">
-                        <label class="block rounded-xl border border-slate-200 px-3.5 py-2.5 focus-within:border-[#09090B]">
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">GitHub Repo URL</span>
+                        <label class="block rounded-xl border border-slate-200 px-3.5 py-2.5 focus-within:border-[#09090B]"
+                               data-tip-title="Link Repositori GitHub"
+                               data-tip="Tempel alamat GitHub proyekmu. Sistem akan mengecek apakah repo terbuka (Public) dan sudah ada file README.md.">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Link Repositori GitHub</span>
                             <input id="sim-repo" type="url" placeholder="https://github.com/laravel/laravel"
                                    class="w-full text-xs font-medium text-[#09090B] focus:outline-none mt-0.5 bg-transparent">
                         </label>
-                        <label class="block rounded-xl border border-slate-200 px-3.5 py-2.5 focus-within:border-[#09090B]">
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Live Demo URL</span>
+                        <label class="block rounded-xl border border-slate-200 px-3.5 py-2.5 focus-within:border-[#09090B]"
+                               data-tip-title="Link Website Demo"
+                               data-tip="Tempel link aplikasi yang sudah online. Sistem akan mengecek apakah halamannya bisa dibuka normal (200 OK).">
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Link Website Demo</span>
                             <input id="sim-live" type="url" placeholder="https://example.com"
                                    class="w-full text-xs font-medium text-[#09090B] focus:outline-none mt-0.5 bg-transparent">
                         </label>
-                        <label class="block rounded-xl border border-slate-200 px-3.5 py-2.5 focus-within:border-[#09090B]">
+                        <label class="block rounded-xl border border-slate-200 px-3.5 py-2.5 focus-within:border-[#09090B]"
+                               data-tip-title="Simulasi Ukuran File Video"
+                               data-tip="Masukkan perkiraan ukuran video (dalam MB) untuk melihat apakah masih di bawah batas maksimal jurusan.">
                             <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Ukuran Video (MB)</span>
                             <input id="sim-size" type="number" value="48" min="1" max="500"
                                    class="w-full text-xs font-semibold text-[#09090B] focus:outline-none mt-0.5 bg-transparent tabular-nums">
                         </label>
-                        <div class="rounded-xl border border-slate-200 px-3.5 py-2.5 flex items-center justify-between">
+                        <div class="rounded-xl border border-slate-200 px-3.5 py-2.5 flex items-center justify-between"
+                             data-tip-title="Cek Suara Video"
+                             data-tip="Centang jika video punya suara penjelasan. Video tanpa suara (bisu) otomatis ditolak oleh rubrik sekolah.">
                             <div>
-                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Trek Audio Video</span>
-                                <span id="sim-audio-label" class="text-xs font-semibold text-[#09090B]">Audio AAC Aktif</span>
+                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Suara Video (Audio)</span>
+                                <span id="sim-audio-label" class="text-xs font-semibold text-[#09090B]">Suara Aktif</span>
                             </div>
                             <input id="sim-audio" type="checkbox" checked class="h-4 w-4 accent-[#09090B] cursor-pointer">
                         </div>
                     </div>
 
                     <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                        <div class="flex-1">
+                        <div class="flex-1" data-tip-title="Geser Durasi Video" data-tip="Geser slider ini untuk mencoba apakah durasi videomu sudah masuk rentang waktu yang diizinkan jurusan.">
                             <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
                                 <span class="text-slate-500">Durasi Video Demo</span>
                                 <span id="sim-dur-val" class="tabular-nums text-[#09090B]">140 Detik</span>
@@ -177,20 +219,24 @@
                             <input id="sim-duration" type="range" min="15" max="420" value="140" class="w-full skl-slider">
                         </div>
                         <button id="sim-run-btn" type="button"
-                                class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#09090B] text-[#CCFF00] text-xs font-bold hover:opacity-90 transition cursor-pointer">
-                            <span>Jalankan Simulasi Linter</span>
+                                data-tip-title="Uji Simulasi Sekarang"
+                                data-tip="Klik untuk menghitung perkiraan skor kelayakan (0–100) dari data yang kamu masukkan di sebelah kiri."
+                                class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#09090B] text-[#CCFF00] text-xs font-bold hover:opacity-90 transition cursor-pointer">
+                            <span>Tes Kesiapan Sekarang</span>
                             <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
                         </button>
                     </div>
                 </div>
 
                 {{-- Right Card: Readiness Output --}}
-                <div class="lg:col-span-4 rounded-[26px] bg-white text-[#09090B] p-6 sm:p-7 shadow-xl flex flex-col justify-between">
+                <div class="lg:col-span-4 rounded-[26px] bg-white text-[#09090B] p-6 sm:p-7 shadow-xl flex flex-col justify-between cursor-help"
+                     data-tip-title="Hasil Skor Kesiapan"
+                     data-tip="Menampilkan nilai simulasi (0–100), status layak sidang atau tidak, serta contoh nama file ZIP otomatis yang bakal dibuat.">
                     <div>
-                        <p class="text-xs font-semibold text-slate-500">Bid For Readiness<br>Validation Output</p>
-                        <div class="mt-3 flex items-baseline gap-1.5">
+                        <p class="text-xs font-semibold text-slate-500">Hasil Penilaian Sistem</p>
+                        <div class="mt-2 flex items-baseline gap-1.5">
                             <span id="sim-score" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">95</span>
-                            <span class="text-xs font-semibold text-slate-400">/ 100 pts</span>
+                            <span class="text-xs font-semibold text-slate-400">/ 100 poin</span>
                         </div>
 
                         <div id="sim-verdict-pill" class="mt-3 rounded-xl bg-[#09090B] text-white px-4 py-2.5 flex items-center justify-between">
@@ -199,14 +245,14 @@
                         </div>
 
                         <div id="sim-checks" class="mt-3.5 space-y-1.5 text-[11px] text-slate-600">
-                            <div class="flex items-center gap-2"><x-icon name="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0" /><span>Durasi 140s masuk rubrik (60-300s)</span></div>
-                            <div class="flex items-center gap-2"><x-icon name="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0" /><span>Trek audio demonstrasi aktif</span></div>
-                            <div class="flex items-center gap-2"><x-icon name="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0" /><span>Siap bundling ZIP &amp; SHA-256</span></div>
+                            <div class="flex items-center gap-2"><x-icon name="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0" /><span>Durasi 140 detik sesuai aturan (60–300s)</span></div>
+                            <div class="flex items-center gap-2"><x-icon name="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0" /><span>Suara penjelasan di video aktif</span></div>
+                            <div class="flex items-center gap-2"><x-icon name="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0" /><span>Siap dibungkus ZIP &amp; disegel SHA-256</span></div>
                         </div>
                     </div>
 
                     <div class="mt-4 pt-3 border-t border-slate-100">
-                        <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Auto-Rename Preview</span>
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Contoh Nama File Otomatis</span>
                         <code id="sim-naming" class="block mt-1 text-[10px] font-mono text-[#09090B] truncate">[0074819201]_RAFI_PRATAMA_SMART_CANTEEN.zip</code>
                     </div>
                 </div>
@@ -214,58 +260,75 @@
         </div>
     </section>
 
-    {{-- WHITE SECTION 1: FEATURE BENTO GRID --}}
+    {{-- WHITE SECTION 1: KENAPA HARUS PACKLY (BENTO GRID) --}}
     <section id="features" class="scroll-mt-20 py-20 bg-white">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                    Become The Trust Of<br>Schools &amp; Students.
-                </h2>
-                <p class="text-xs text-slate-500 max-w-[240px] leading-relaxed">
-                    Ribuan artefak proyek SKL/UKK dari jurusan RPL, TKJ, dan DKV terstandarisasi otomatis sebelum sidang.
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#0E2EA8]">Kenapa Packly Dibuat?</span>
+                    <h2 class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Supaya Tugas Kerenmu<br>Nggak Gagal di Teknis.
+                    </h2>
+                </div>
+                <p class="text-xs text-slate-500 max-w-[300px] leading-relaxed">
+                    Banyak murid sudah capek bikin aplikasi atau jaringan, tapi tertunda sidang cuma gara-gara salah nama file, video bisu, atau upload gagal di tengah jalan.
                 </p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-4">
                 {{-- Left 6 Feature Tiles (3x2) --}}
                 <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-                    <div class="rounded-2xl bg-[#CCFF00] p-5 flex flex-col justify-between min-h-[126px]">
+                    <div class="rounded-2xl bg-[#CCFF00] p-5 flex flex-col justify-between min-h-[126px] cursor-help hover:-translate-y-0.5"
+                         data-tip-title="Ganti Nama & Bungkus ZIP"
+                         data-tip="File yang namanya berantakan (seperti video_final2.mp4) otomatis dirapikan sesuai format sekolah lalu dibungkus jadi 1 ZIP.">
                         <div class="h-9 w-9 rounded-full border border-[#09090B]/20 flex items-center justify-center"><x-icon name="zap" class="w-4 h-4 text-[#09090B]" /></div>
-                        <div class="text-xs font-bold leading-snug">Auto-Rename<br>&amp; ZIP Bundler</div>
+                        <div class="text-xs font-bold leading-snug">Rapikan Nama<br>&amp; Bungkus ZIP</div>
                     </div>
-                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px]">
+                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px] cursor-help hover:-translate-y-0.5"
+                         data-tip-title="Tolak Video Bisu Sejak Awal"
+                         data-tip="Memastikan video demo minimal resolusi 720p, durasinya pas, dan suaranya terdengar (bukan video bisu).">
                         <div class="h-9 w-9 rounded-full bg-white flex items-center justify-center"><x-icon name="mic" class="w-4 h-4 text-[#09090B]" /></div>
-                        <div class="text-xs font-bold leading-snug">FFprobe Audio<br>&amp; 720p Linter</div>
+                        <div class="text-xs font-bold leading-snug">Tolak Video<br>Bisu Sejak Awal</div>
                     </div>
-                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px]">
+                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px] cursor-help hover:-translate-y-0.5"
+                         data-tip-title="Aman di Laptop Spek Rendah"
+                         data-tip="File dikirim per 2 MB. Aman kalau sinyal putus-putus dan tidak bikin browser laptop nge-hang.">
                         <div class="h-9 w-9 rounded-full bg-white flex items-center justify-center"><x-icon name="package" class="w-4 h-4 text-[#09090B]" /></div>
-                        <div class="text-xs font-bold leading-snug">Chunked Upload<br>2–5 MB Resume</div>
+                        <div class="text-xs font-bold leading-snug">Aman di Laptop<br>Spek Rendah</div>
                     </div>
-                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px]">
+                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px] cursor-help hover:-translate-y-0.5"
+                         data-tip-title="Cek GitHub & Link Demo"
+                         data-tip="Mengecek otomatis apakah link proyek bisa dibuka (HTTP 200) dan repo GitHub sudah punya README.md.">
                         <div class="h-9 w-9 rounded-full bg-white flex items-center justify-center"><x-icon name="link" class="w-4 h-4 text-[#09090B]" /></div>
-                        <div class="text-xs font-bold leading-snug">GitHub README<br>&amp; HTTP 200 Check</div>
+                        <div class="text-xs font-bold leading-snug">Pastikan Web &amp;<br>GitHub Aktif</div>
                     </div>
-                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px]">
+                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px] cursor-help hover:-translate-y-0.5"
+                         data-tip-title="Kompres & Watermark Server"
+                         data-tip="Pemrosesan berat dijalankan di server + ditempel identitas NISN/Nama agar karya tidak bisa diklaim ulang.">
                         <div class="h-9 w-9 rounded-full bg-white flex items-center justify-center"><x-icon name="film" class="w-4 h-4 text-[#09090B]" /></div>
-                        <div class="text-xs font-bold leading-snug">H.264 Compress<br>&amp; Watermark</div>
+                        <div class="text-xs font-bold leading-snug">Kompresi &amp; Label<br>Identitas NISN</div>
                     </div>
-                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px]">
+                    <div class="rounded-2xl bg-[#F4F6FA] p-5 flex flex-col justify-between min-h-[126px] cursor-help hover:-translate-y-0.5"
+                         data-tip-title="Segel Keaslian SHA-256 & QR"
+                         data-tip="Setiap file diberi sidik jari digital SHA-256 dan Kartu QR Code agar keaslian tugas bisa diverifikasi penguji.">
                         <div class="h-9 w-9 rounded-full bg-white flex items-center justify-center"><x-icon name="shield" class="w-4 h-4 text-[#09090B]" /></div>
-                        <div class="text-xs font-bold leading-snug">SHA-256 Hash<br>&amp; QR Card</div>
+                        <div class="text-xs font-bold leading-snug">Bukti Asli<br>SHA-256 &amp; QR</div>
                     </div>
                 </div>
 
                 {{-- Right Tall Jet-Black Card --}}
                 <a href="{{ auth()->check() ? route('projects.index') : route('login') }}"
+                   data-tip-title="Masuk ke Halaman Kerja"
+                   data-tip="Klik kartu ini untuk langsung masuk dan mencoba upload, pengecekan link, serta pembuatan ZIP di akunmu."
                    class="lg:col-span-5 rounded-[24px] bg-[#09090B] text-white p-7 flex flex-col justify-between min-h-[268px] group hover:bg-[#07133B] transition">
                     <div>
-                        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#CCFF00]">Async Queue Pipeline</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#CCFF00]">Kenapa Seperti Ini?</span>
                         <h3 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-                            Check Our<br>Validation<br>Strategy.
+                            Proses Berat Di Server,<br>Ringan Di<br>Laptopmu.
                         </h3>
                     </div>
                     <div class="flex items-center justify-between pt-6">
-                        <span class="text-xs text-slate-400">Hemat RAM di laptop murid</span>
+                        <span class="text-xs text-slate-400">Coba langsung pakai akun demo 1-klik</span>
                         <span class="h-12 w-12 rounded-xl border border-[#CCFF00]/60 text-[#CCFF00] flex items-center justify-center group-hover:bg-[#CCFF00] group-hover:text-[#09090B] transition">
                             <x-icon name="arrow-up-right" class="w-5 h-5" />
                         </span>
@@ -273,14 +336,14 @@
                 </a>
             </div>
 
-            {{-- Tech Stack Strip --}}
-            <div class="mt-12 pt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-6 text-xs font-extrabold uppercase tracking-widest text-slate-400">
-                <span>Laravel 12 Queues</span>
-                <span>FFmpeg &amp; FFprobe</span>
-                <span>GitHub REST API</span>
-                <span>DomPDF + DOCX</span>
-                <span>SHA-256 Manifest</span>
-                <span>QR Readiness Card</span>
+            {{-- Capability Strip --}}
+            <div class="mt-12 pt-8 border-t border-slate-100 flex flex-wrap items-center justify-between gap-6 text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                <span>Cek Link 200 OK</span>
+                <span>Upload Hemat RAM 2 MB</span>
+                <span>Deteksi Audio Video</span>
+                <span>Tarik Git Diff</span>
+                <span>Laporan PDF &amp; DOCX</span>
+                <span>Kartu Sidang QR</span>
             </div>
         </div>
     </section>
@@ -291,21 +354,29 @@
             {{-- Left 2x2 Avatar Grid with Center Lime Star --}}
             <div class="md:col-span-5 flex justify-center">
                 <div class="relative grid grid-cols-2 gap-3.5 p-2">
-                    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-center p-2">
+                    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-center p-2 cursor-help hover:border-[#07133B]"
+                         data-tip-title="Peran: Murid RPL"
+                         data-tip="Mengumpulkan aplikasi web/mobile, link repo GitHub, video demo 720p+, dan manual book PDF.">
                         <span class="text-xl font-black text-[#07133B]">RPL</span>
                         <span class="text-[10px] font-semibold text-slate-500 mt-1">Murid Software</span>
                     </div>
-                    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-center p-2">
+                    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-center p-2 cursor-help hover:border-[#07133B]"
+                         data-tip-title="Peran: Murid TKJ"
+                         data-tip="Mengumpulkan arsip konfigurasi jaringan, video demo failover bersuara, dan dokumentasi topologi.">
                         <span class="text-xl font-black text-[#07133B]">TKJ</span>
                         <span class="text-[10px] font-semibold text-slate-500 mt-1">Murid Jaringan</span>
                     </div>
-                    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-center p-2">
+                    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-center p-2 cursor-help hover:border-[#07133B]"
+                         data-tip-title="Peran: Guru Penguji"
+                         data-tip="Memeriksa skor kesiapan murid, menulis tiket revisi, dan memberi ACC Layak Sidang + Kartu QR.">
                         <span class="text-xl font-black text-[#07133B]">PENGUJI</span>
-                        <span class="text-[10px] font-semibold text-slate-500 mt-1">Verifikator Sidang</span>
+                        <span class="text-[10px] font-semibold text-slate-500 mt-1">Guru Penilai</span>
                     </div>
-                    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-center p-2">
+                    <div class="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-center p-2 cursor-help hover:border-[#07133B]"
+                         data-tip-title="Peran: Kaprog / Admin"
+                         data-tip="Mengatur syarat kelulusan tiap jurusan (durasi video, pola nama file, berkas wajib) di Rule Engine.">
                         <span class="text-xl font-black text-[#07133B]">KAPROG</span>
-                        <span class="text-[10px] font-semibold text-slate-500 mt-1">Rule Engine Admin</span>
+                        <span class="text-[10px] font-semibold text-slate-500 mt-1">Pengatur Aturan</span>
                     </div>
 
                     {{-- Glowing Acid Lime 4-Point Star at Center --}}
@@ -320,18 +391,20 @@
             {{-- Right Copy --}}
             <div class="md:col-span-7">
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                    Collaborating With<br>Examiners &amp; Kaprog.
+                    Satu Tempat Untuk Murid,<br>Penguji, dan Kaprog.
                 </h2>
-                <div class="mt-4 flex items-center gap-2.5">
-                    <span class="px-3 py-1 rounded-md bg-[#CCFF00] text-[#09090B] text-xs font-extrabold">4 Peran</span>
-                    <span class="text-sm font-bold text-[#09090B]">Terhubung Dalam Satu Pipeline.</span>
+                <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-md bg-[#CCFF00] text-[#09090B] text-xs font-extrabold">3 Peran Utama</span>
+                    <span class="text-sm font-bold text-[#09090B]">Saling Terhubung Otomatis.</span>
                 </div>
                 <p class="mt-3 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-md">
-                    Kaprog mengatur standar tiap jurusan via Dynamic Rule Engine, murid mengunggah lewat Chunked Upload tahan putus koneksi, dan penguji memverifikasi kelayakan sidang lewat Kartu QR Code.
+                    Kaprog cukup mengatur syarat tiap jurusan sekali saja tanpa ubah kode. Murid mengikuti panduan cek otomatis sebelum upload, dan penguji tinggal ACC berdasarkan skor kesiapan serta Kartu QR.
                 </p>
                 <a href="{{ auth()->check() ? route('examiner.index') : route('login') }}"
+                   data-tip-title="Buka Halaman Kolaborasi"
+                   data-tip="Klik untuk login atau langsung cek proyek dan status revisi di dasbor."
                    class="mt-6 inline-flex items-center justify-between gap-6 w-full sm:w-80 px-5 py-3 rounded-full border border-slate-300 text-xs font-bold hover:border-[#09090B] hover:bg-[#09090B] hover:text-[#CCFF00] transition">
-                    <span>Masuk Ke Dasbor Kolaborasi</span>
+                    <span>Lihat Alur Kerja Penguji &amp; Murid</span>
                     <x-icon name="arrow-up-right" class="w-4 h-4" />
                 </a>
             </div>
@@ -343,52 +416,52 @@
         <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-12 gap-10 items-center">
             <div class="md:col-span-6">
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                    Looking To<br>Submit &amp; Revise.
+                    Revisi Sidang Jadi<br>Cepat &amp; Rapi.
                 </h2>
                 <p class="mt-3 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-sm">
-                    Catat bukti tangkapan layar Before-After dan tarik potongan kode Git Diff otomatis menjadi laporan revisi PDF &amp; DOCX siap cetak.
+                    Sering bingung menyusun laporan revisi setelah sidang? Upload saja foto sebelum dan sesudah perbaikan, masukkan Commit SHA GitHub, lalu langsung unduh laporan PDF &amp; Word (.docx) siap cetak.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-2.5 max-w-md">
-                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold">RPL Web &amp; Mobile</span>
-                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold">TKJ Network</span>
-                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold">DKV Motion</span>
-                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold">Before-After Diff</span>
-                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold">DOCX &amp; PDF Report</span>
-                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold">QR Readiness Card</span>
+                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold cursor-help hover:border-[#09090B]" data-tip-title="Foto Sebelum & Sesudah" data-tip="Upload foto tampilan aplikasi sebelum dan sesudah diperbaiki biar penguji langsung lihat perbedaannya.">Foto Before &amp; After</span>
+                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold cursor-help hover:border-[#09090B]" data-tip-title="Ambil Kode dari GitHub" data-tip="Cukup tempel Commit SHA, sistem otomatis menarik baris kode yang kamu ubah dari GitHub.">Tarik Kode GitHub</span>
+                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold cursor-help hover:border-[#09090B]" data-tip-title="Otomatis Jadi PDF" data-tip="Satu klik langsung jadi dokumen PDF rapi yang siap diprint atau dikirim ke penguji.">Otomatis Jadi PDF</span>
+                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold cursor-help hover:border-[#09090B]" data-tip-title="Otomatis Jadi Word (.DOCX)" data-tip="Satu klik langsung jadi file Microsoft Word kalau kamu masih ingin mengedit kata-katanya.">Otomatis Jadi Word</span>
+                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold cursor-help hover:border-[#09090B]" data-tip-title="Kartu Kelayakan Digital" data-tip="Bukti resmi ber-QR Code bahwa proyekmu sudah dicek dan layak ikut sidang.">Kartu Kelayakan QR</span>
+                    <span class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold cursor-help hover:border-[#09090B]" data-tip-title="Siap Akreditasi Sekolah" data-tip="Seluruh berkas dan manifest SHA-256 tersimpan rapi dalam satu arsip ZIP standar sekolah.">Siap Arsip Sekolah</span>
                 </div>
             </div>
 
             <div class="md:col-span-6 flex justify-center">
                 <div class="relative pb-20 sm:pb-14 sm:pr-8">
-                    <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-full border-[10px] border-[#CCFF00] bg-gradient-to-br from-[#07133B] to-[#0E2EA8] flex flex-col items-center justify-start pt-10 sm:pt-12 px-6 text-white shadow-xl">
+                    <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-full border-[10px] border-[#CCFF00] bg-gradient-to-br from-[#07133B] to-[#0E2EA8] flex flex-col items-center justify-start pt-8 sm:pt-12 px-5 sm:px-6 text-white shadow-xl">
                         <div class="text-center">
-                            <div class="text-xs uppercase tracking-widest text-[#CCFF00] font-bold">SKL Readiness</div>
-                            <div class="mt-1 text-4xl font-black tabular-nums">100%</div>
-                            <div class="mt-1 text-[11px] text-slate-300">Verified &amp; SHA-256 Signed</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-[#CCFF00] font-bold">Kesiapan Berkas</div>
+                            <div class="mt-1 text-3xl sm:text-4xl font-black tabular-nums">100%</div>
+                            <div class="mt-1 text-[10px] sm:text-[11px] text-slate-300">Terverifikasi &amp; Segel SHA-256</div>
                         </div>
                     </div>
 
-                    {{-- Floating Status Card positioned cleanly below the upper circle text --}}
-                    <div class="absolute bottom-0 right-0 w-52 rounded-2xl bg-white shadow-2xl border border-slate-100 overflow-hidden">
+                    {{-- Floating Status Card --}}
+                    <div class="absolute bottom-0 right-0 w-48 sm:w-52 rounded-2xl bg-white shadow-2xl border border-slate-100 overflow-hidden">
                         <div class="bg-[#09090B] text-white px-3.5 py-2 text-[10px] font-extrabold tracking-wider uppercase flex items-center justify-between">
-                            <span>PIPELINE PASS</span>
+                            <span>HASIL CEK SISTEM</span>
                             <span class="inline-flex items-center gap-1.5 text-[#CCFF00]">
                                 <span class="h-2 w-2 rounded-full bg-[#CCFF00]"></span>
-                                <span>LIVE</span>
+                                <span>SIAP</span>
                             </span>
                         </div>
                         <div class="p-3 space-y-2 text-[10px] font-bold text-[#09090B]">
                             <div class="flex items-center justify-between gap-2 bg-[#CCFF00] px-2.5 py-1 rounded-md">
-                                <span>FFprobe</span>
-                                <span>720p + Audio</span>
+                                <span>Audio Video</span>
+                                <span>Lolos 720p</span>
                             </div>
                             <div class="flex items-center justify-between gap-2 bg-[#CCFF00]/70 px-2.5 py-1 rounded-md">
-                                <span>Git Diff</span>
-                                <span>Auto DOCX</span>
+                                <span>Laporan Revisi</span>
+                                <span>Auto PDF/Word</span>
                             </div>
                             <div class="flex items-center justify-between gap-2 bg-[#CCFF00]/45 px-2.5 py-1 rounded-md">
-                                <span>ZIP Hash</span>
-                                <span>SHA-256</span>
+                                <span>Arsip ZIP</span>
+                                <span>Segel SHA-256</span>
                             </div>
                         </div>
                     </div>
@@ -401,13 +474,15 @@
     <section class="py-10 bg-white">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <a href="{{ auth()->check() ? route('projects.index') : route('login') }}"
+               data-tip-title="Mulai Uji Proyekmu"
+               data-tip="Klik kotak ini untuk masuk pakai akun demo atau akun sekolahmu dan mulai validasi berkas SKL."
                class="rounded-[24px] bg-[#CCFF00] text-[#09090B] px-7 sm:px-10 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 group hover:brightness-95 transition">
                 <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-                    Let's Validate<br>Your SKL Artifacts
+                    Siap Coba Packly<br>Sekarang?
                 </h2>
-                <p class="text-xs text-[#09090B]/80 max-w-[230px] leading-relaxed">
-                    <strong class="block text-[#09090B] mb-0.5">Siap Pakai Sekarang</strong>
-                    Masuk sebagai Murid RPL/TKJ, Penguji Sidang, atau Kaprog dengan 1-klik akun demo.
+                <p class="text-xs text-[#09090B]/80 max-w-[260px] leading-relaxed">
+                    <strong class="block text-[#09090B] mb-0.5">Buka Akun Demo Gratis</strong>
+                    Cobain langsung peran Murid RPL, Murid TKJ, Penguji, atau Kaprog hanya dalam 1 klik tanpa daftar ribet.
                 </p>
                 <div class="h-14 w-14 rounded-2xl border border-[#09090B]/40 flex items-center justify-center group-hover:bg-[#09090B] group-hover:text-[#CCFF00] transition shrink-0">
                     <x-icon name="arrow-up-right" class="w-5 h-5" />
@@ -424,32 +499,41 @@
                     <img src="{{ asset('images/packly-logo-light.png') }}" alt="Packly" class="h-7 w-auto">
                 </a>
                 <p class="mt-2 text-slate-500 max-w-xs leading-relaxed">
-                    SKL-Validator: Platform validasi otomatis multi-artefak, pelacak revisi Git Diff, dan pengarsipan SHA-256 untuk jurusan IT.
+                    Packly membantu murid jurusan IT menyiapkan, mengecek otomatis, dan membungkus berkas proyek akhir SKL/UKK agar lebih siap menghadapi sidang.
                 </p>
             </div>
             <div class="sm:col-span-2 space-y-2 text-slate-600">
-                <div class="font-bold text-[#09090B]">Platform</div>
+                <div class="font-bold text-[#09090B]">Navigasi</div>
                 <a href="{{ route('login') }}" class="block hover:text-[#09090B]">Masuk Akun</a>
-                <a href="{{ route('projects.index') }}" class="block hover:text-[#09090B]">Workspace Murid</a>
+                <a href="{{ route('projects.index') }}" class="block hover:text-[#09090B]">Ruang Murid</a>
                 <a href="{{ route('examiner.index') }}" class="block hover:text-[#09090B]">Panel Penguji</a>
             </div>
             <div class="sm:col-span-3 space-y-2 text-slate-600">
-                <div class="font-bold text-[#09090B]">Modul</div>
-                <a href="#simulator" class="block hover:text-[#09090B]">Linter Simulator</a>
-                <a href="{{ route('rules.index') }}" class="block hover:text-[#09090B]">Dynamic Rule Engine</a>
-                <a href="#revisions" class="block hover:text-[#09090B]">DOCX/PDF Revisi</a>
+                <div class="font-bold text-[#09090B]">Fitur Utama</div>
+                <a href="#simulator" class="block hover:text-[#09090B]">Simulasi Linter</a>
+                <a href="{{ route('rules.index') }}" class="block hover:text-[#09090B]">Aturan Kaprog</a>
+                <a href="#revisions" class="block hover:text-[#09090B]">Laporan PDF &amp; Word</a>
             </div>
             <div class="sm:col-span-2 space-y-2 text-slate-600">
-                <div class="font-bold text-[#09090B]">Standar</div>
-                <span class="block">FFprobe 720p+</span>
-                <span class="block">Chunked 2-5 MB</span>
-                <span class="block">SHA-256 ZIP</span>
+                <div class="font-bold text-[#09090B]">Untuk Jurusan</div>
+                <span class="block">RPL (Software)</span>
+                <span class="block">TKJ (Jaringan)</span>
+                <span class="block">DKV (Desain)</span>
             </div>
         </div>
     </footer>
 
     <script>
         (function () {
+            const menuBtn = document.getElementById('landing-menu-btn');
+            const mobileMenu = document.getElementById('landing-mobile-menu');
+            menuBtn?.addEventListener('click', () => {
+                mobileMenu?.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+            });
+
             const tabs = document.querySelectorAll('.dept-tab');
             const deptSelect = document.getElementById('sim-dept');
             const durInput = document.getElementById('sim-duration');
@@ -486,7 +570,7 @@
             });
 
             audioCheckbox?.addEventListener('change', () => {
-                audioLabel.textContent = audioCheckbox.checked ? 'Audio AAC Aktif' : 'Tanpa Trek Audio (Bisu)';
+                audioLabel.textContent = audioCheckbox.checked ? 'Suara Aktif' : 'Tanpa Suara (Bisu)';
             });
 
             async function runSimulation() {
@@ -527,7 +611,7 @@
                 } catch (err) {
                     console.error(err);
                 } finally {
-                    runBtn.innerHTML = '<span>Jalankan Simulasi Linter</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>';
+                    runBtn.innerHTML = '<span>Tes Kesiapan Sekarang</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>';
                     runBtn.disabled = false;
                 }
             }

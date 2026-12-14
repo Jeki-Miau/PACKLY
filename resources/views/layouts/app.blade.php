@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#F6F8FB] text-[#09090B] antialiased min-h-screen flex flex-col">
+<body class="bg-[#F6F8FB] text-[#09090B] antialiased min-h-screen flex flex-col overflow-x-clip">
     <header class="bg-gradient-to-r from-[#040B24] via-[#07133B] to-[#0B1E66] text-white border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <div class="flex items-center gap-8">
@@ -59,6 +59,24 @@
                 @endauth
             </div>
         </div>
+        @auth
+            <nav class="md:hidden border-t border-white/10 px-4 py-2.5 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
+                <a href="{{ route('projects.index') }}"
+                   class="shrink-0 px-3.5 py-1.5 rounded-full transition {{ request()->routeIs('projects.*', 'revisions.*') ? 'bg-[#CCFF00] text-[#09090B] font-bold' : 'bg-white/10 text-slate-200' }}">
+                    Proyek SKL
+                </a>
+                @if(auth()->user()->isExaminer())
+                    <a href="{{ route('examiner.index') }}"
+                       class="shrink-0 px-3.5 py-1.5 rounded-full transition {{ request()->routeIs('examiner.*') ? 'bg-[#CCFF00] text-[#09090B] font-bold' : 'bg-white/10 text-slate-200' }}">
+                        Panel Penguji
+                    </a>
+                @endif
+                <a href="{{ route('rules.index') }}"
+                   class="shrink-0 px-3.5 py-1.5 rounded-full transition {{ request()->routeIs('rules.*') ? 'bg-[#CCFF00] text-[#09090B] font-bold' : 'bg-white/10 text-slate-200' }}">
+                    Rule Engine
+                </a>
+            </nav>
+        @endauth
     </header>
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">

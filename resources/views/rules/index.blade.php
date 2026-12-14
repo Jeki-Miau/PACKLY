@@ -95,7 +95,7 @@
                     </div>
 
                     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                        <div class="sm:col-span-2">
+                        <div class="sm:col-span-2" data-tip-title="Format Nama File Otomatis" data-tip="Template penamaan file baku saat murid upload. Variabel {NISN}, {NAME}, {PROJECT} otomatis diisi sistem.">
                             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Pola Penamaan</label>
                             <input type="text" name="naming_pattern" value="{{ $rule->naming_pattern }}" @disabled(!auth()->user()->isKaprog())
                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs">
@@ -126,11 +126,11 @@
                                    class="w-full rounded-xl border border-slate-300 px-3 py-2">
                         </div>
                         <div class="sm:col-span-2 flex items-center gap-5 pt-4">
-                            <label class="inline-flex items-center gap-2 font-semibold">
+                            <label class="inline-flex items-center gap-2 font-semibold" data-tip-title="Wajib Ada Suara" data-tip="Jika dicentang, video demo yang bisu / tidak ada trek audio otomatis ditolak oleh sistem.">
                                 <input type="checkbox" name="require_audio_track" value="1" @checked($rule->require_audio_track) @disabled(!auth()->user()->isKaprog()) class="accent-[#09090B]">
                                 Wajib Audio Video
                             </label>
-                            <label class="inline-flex items-center gap-2 font-semibold">
+                            <label class="inline-flex items-center gap-2 font-semibold" data-tip-title="Wajib File README.md" data-tip="Jika dicentang, repo GitHub murid harus bersifat publik dan punya file README.md.">
                                 <input type="checkbox" name="require_readme" value="1" @checked($rule->require_readme) @disabled(!auth()->user()->isKaprog()) class="accent-[#09090B]">
                                 Wajib GitHub README
                             </label>

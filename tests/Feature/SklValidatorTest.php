@@ -24,7 +24,7 @@ class SklValidatorTest extends TestCase
 
     public function test_landing_page_and_simulator_api_work(): void
     {
-        $this->get('/')->assertStatus(200)->assertSee('Validate Your SKL');
+        $this->get('/')->assertStatus(200)->assertSee('Bereskan Berkas SKL');
 
         $res = $this->postJson('/api/simulate-check', [
             'department_code' => 'RPL',

@@ -56,7 +56,10 @@
                 <form method="POST" action="{{ route('demo.login') }}">
                     @csrf
                     <input type="hidden" name="preset" value="student_rpl">
-                    <button type="submit" class="w-full text-left rounded-2xl bg-white/10 hover:bg-[#CCFF00] hover:text-[#09090B] border border-white/15 px-4 py-3 transition cursor-pointer group">
+                    <button type="submit"
+                            data-tip-title="Demo Murid RPL"
+                            data-tip="Langsung masuk sebagai Rafi (murid RPL) untuk melihat contoh proyek yang sudah lolos & punya Kartu QR."
+                            class="w-full text-left rounded-2xl bg-white/10 hover:bg-[#CCFF00] hover:text-[#09090B] border border-white/15 px-4 py-3 transition cursor-pointer group">
                         <div class="flex items-center justify-between text-xs font-extrabold">
                             <span>Murid RPL · Rafi Pratama</span>
                             <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
@@ -68,7 +71,10 @@
                 <form method="POST" action="{{ route('demo.login') }}">
                     @csrf
                     <input type="hidden" name="preset" value="student_tkj">
-                    <button type="submit" class="w-full text-left rounded-2xl bg-white/10 hover:bg-[#CCFF00] hover:text-[#09090B] border border-white/15 px-4 py-3 transition cursor-pointer group">
+                    <button type="submit"
+                            data-tip-title="Demo Murid TKJ"
+                            data-tip="Langsung masuk sebagai Nadia (murid TKJ) untuk melihat contoh video gagal validasi karena tidak ada suara."
+                            class="w-full text-left rounded-2xl bg-white/10 hover:bg-[#CCFF00] hover:text-[#09090B] border border-white/15 px-4 py-3 transition cursor-pointer group">
                         <div class="flex items-center justify-between text-xs font-extrabold">
                             <span>Murid TKJ · Nadia Kusuma</span>
                             <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
@@ -80,7 +86,10 @@
                 <form method="POST" action="{{ route('demo.login') }}">
                     @csrf
                     <input type="hidden" name="preset" value="examiner">
-                    <button type="submit" class="w-full text-left rounded-2xl bg-white/10 hover:bg-[#CCFF00] hover:text-[#09090B] border border-white/15 px-4 py-3 transition cursor-pointer group">
+                    <button type="submit"
+                            data-tip-title="Demo Guru Penguji"
+                            data-tip="Masuk sebagai Penguji untuk menilai kesiapan semua proyek murid, menulis revisi, dan memberi ACC sidang."
+                            class="w-full text-left rounded-2xl bg-white/10 hover:bg-[#CCFF00] hover:text-[#09090B] border border-white/15 px-4 py-3 transition cursor-pointer group">
                         <div class="flex items-center justify-between text-xs font-extrabold">
                             <span>Penguji Sidang · Budi Santoso</span>
                             <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />
@@ -92,7 +101,10 @@
                 <form method="POST" action="{{ route('demo.login') }}">
                     @csrf
                     <input type="hidden" name="preset" value="kaprog">
-                    <button type="submit" class="w-full text-left rounded-2xl bg-white/10 hover:bg-[#CCFF00] hover:text-[#09090B] border border-white/15 px-4 py-3 transition cursor-pointer group">
+                    <button type="submit"
+                            data-tip-title="Demo Kaprog / Admin"
+                            data-tip="Masuk sebagai Kaprog untuk mengubah aturan tiap jurusan (durasi video, ukuran file, pola penamaan) tanpa ngoding."
+                            class="w-full text-left rounded-2xl bg-white/10 hover:bg-[#CCFF00] hover:text-[#09090B] border border-white/15 px-4 py-3 transition cursor-pointer group">
                         <div class="flex items-center justify-between text-xs font-extrabold">
                             <span>Kaprog / Admin · Dian Purnama</span>
                             <x-icon name="arrow-up-right" class="w-3.5 h-3.5" />

@@ -15,11 +15,15 @@
 
     <div class="flex flex-wrap items-center gap-2.5">
         <a href="{{ route('revisions.export.pdf', $project) }}"
+           data-tip-title="Download Laporan PDF"
+           data-tip="Otomatis menyusun catatan revisi, gambar before-after, dan potongan kode menjadi file PDF siap cetak."
            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#CCFF00] text-[#09090B] text-xs font-extrabold hover:brightness-95 transition">
             <span>Export Laporan .PDF</span>
             <x-icon name="arrow-down" class="w-3.5 h-3.5" />
         </a>
         <a href="{{ route('revisions.export.docx', $project) }}"
+           data-tip-title="Download Dokumen Word (.DOCX)"
+           data-tip="Otomatis membuat file Microsoft Word (.docx) berisi foto before-after & Git Diff supaya masih bisa kamu edit lagi."
            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#09090B] text-xs font-extrabold hover:bg-slate-100 transition">
             <span>Export Laporan .DOCX</span>
             <x-icon name="arrow-down" class="w-3.5 h-3.5" />
@@ -73,7 +77,10 @@
                     <input type="text" name="github_commit_sha" value="{{ $ticket->github_commit_sha }}"
                            placeholder="Masukkan GitHub Commit SHA (mis. 8f3a91c)"
                            class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-mono">
-                    <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#07133B] text-[#CCFF00] text-xs font-extrabold hover:opacity-90 cursor-pointer shrink-0">
+                    <button type="submit"
+                            data-tip-title="Ambil Kode Perubahan dari GitHub"
+                            data-tip="Tempel kode Commit SHA dari GitHub lalu klik ini—sistem otomatis menarik baris kode yang ditambah/diubah."
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#07133B] text-[#CCFF00] text-xs font-extrabold hover:opacity-90 cursor-pointer shrink-0">
                         <span>Tarik Git Diff dari GitHub</span>
                         <x-icon name="refresh" class="w-3.5 h-3.5" />
                     </button>
